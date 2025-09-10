@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes">
+	<meta name="HandheldFriendly" content="true">
+	<meta name="format-detection" content="telephone=no">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+	<title>샘플의원</title>
+
+	<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+	<!-- 일반 메타태그 -->
+	<meta name="title" content="" />
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+	<link rel="canonical" href="" />
+
+	<!-- SNS관련 메타태그 -->
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="" />
+	<meta property="og:description" content="" />
+	<meta property="og:image" content="" />
+	<meta property="og:url" content="" />
+
+
+	<link rel="stylesheet" type="text/css" href="/css/reset.css">
+	<link rel="stylesheet" type="text/css" href="/css/layout.css">
+	<link rel="stylesheet" type="text/css" href="/css/main.css">
+	<link rel="stylesheet" type="text/css" href="/css/sub.css">
+	<link rel="stylesheet" type="text/css" href="/css/main_mobile.css">
+	<link rel="stylesheet" type="text/css" href="/css/sub_mobile.css">
+
+	<link rel="stylesheet" type="text/css" href="/font/pretendard.css">
+	<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUITE@2/fonts/static/woff2/SUITE.css" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	<script type="text/javascript" src="/js/index.js"></script>
+
+	<!-- gsap -->
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+
+	<!-- 텍스트 스플릿 -->
+	<!-- <script src="https://unpkg.com/split-type"></script> -->
+
+
+
+	<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+	<script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</head>
+
+<body id="main">
+
+
+
+
+	<script>
+		AOS.init({
+			once: true,
+			duration: 1200,
+		});
+	</script>
+
+	<div id="wrapper" class="s_">
+		<header id="header">
+			<div class="contain">
+				<h1 class="sitelogo"><a href="index.html"><img src="/img/logo.png" alt=""></a></h1>
+				<div id="gnb">
+					<h2 class="blind">주메뉴</h2>
+					<ul>
+						<li class="m1"><a href="/introduce.html">병원소개</a>
+							<div class="submenu">
+								<ul>
+									<li><a href="/introduce.html">병원소개</a></li>
+									<li><a href="/history.html">History</a></li>
+									<li><a href="/doctor.html">의료진 소개</a></li>
+									<li><a href="/location.html">오시는 길</a></li>
+								</ul>
+							</div>
+						</li>
+						<li class="m2"><a href="/implant.html">임플란트</a></li>
+						<li class="m3"><a href="/orthodontic.html">치아교정</a></li>
+						<li class="m4"><a href="/prosthodontics.html">보철치료</a></li>
+						<li class="m5"><a href="/naturaltooth.html">자연치아</a></li>
+						<li class="m7"><a href="/notice.html">Notice</a></li>
+					</ul>
+				</div>
+				<a href="javascript:void(0);" class="sitemap-btn"><span></span></a>
+			</div>
+			<div class="submenu-bg"></div>
+		</header>
+
+
+		<!-- site map -->
+		<nav class="sitemap sitemap-white">
+			<div class="site-wrap">
+				<div class="head">
+					<div class="logo"><img src="/img/logo.png" alt=""></div>
+				</div>
+				<div class="wrap">
+					<div class="info-wrap">
+						<div class="info">
+							<div class="box">
+								<h4>OUR ADDRESS</h4>
+								<dl>
+									<dt>주소</dt>
+									<dd>인천 남동구 미래로17 </dd>
+								</dl>
+							</div>
+							<div class="box">
+								<h4>CONTACT US</h4>
+								<dl>
+									<dt>전화</dt>
+									<dd><a href="tel:000-000-0000">000-000-0000</a></dd>
+								</dl>
+							</div>
+						</div>
+						<div class="btn-wrap">
+							<a href="" class="more">문의하기</a>
+						</div>
+					</div>
+					<div class="nav-menu"></div>
+				</div>
+				<a href="javascript:void(0);" class="sitemap-close"></a>
+			</div>
+		</nav>
+
+
+		<script>
+			$(document).ready(function () {
+				$(".sitemap .sm-bt").click(function (e) {
+					e.preventDefault();
+					if ($("nav.sitemap").hasClass("sitemap-white")) {
+						$("nav.sitemap").removeClass("sitemap-white");
+					} else {
+						$("nav.sitemap").addClass("sitemap-white");
+					}
+				});
+			});	//End
+		</script>
+
+
+
+		<div class="main">
+			<div class="main-visual">
+				<div class="items">
+					<div class="item">
+						<div class="img-box img-box01"></div>
+						<div class="text-box">
+							<h2><span></span>정직한 진단, 세심한 치료로 미소를 지킵니다<span></span></h2>
+						</div>
+					</div>
+					<div class="item">
+						<div class="img-box img-box02"></div>
+						<div class="text-box">
+							<h2><span></span>예방부터 재건까지, 평생 구강 케어<span></span></h2>
+						</div>
+					</div>
+					<div class="item">
+						<div class="img-box img-box03"></div>
+						<div class="text-box">
+							<h2><span></span>치료 후까지 이어지는 꼼꼼한 사후관리<span></span></h2>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="sec01" id="next-cont">
+				<div class="contain">
+					<div class="wrap">
+						<div class="box01">
+							<div class="img-box" data-aos="fade-right"><img src="/img/sec01_01.jpg" alt=""></div>
+						</div>
+						<div class="box02">
+							<div class="text-box">
+								<div class="sec-title type01">
+									<b data-aos="fade-up">샘플치과는?</b>
+									<h3 data-aos="fade-up">정확한 진단과 과잉진료 없는 합리적 치료를 약속합니다.</h3>
+								</div>
+								<p data-aos="fade-up">샘플치과는 예방관리(스케일링·불소), 보존·신경치료, 보철(크라운·브릿지), 임플란트, 교정, 사랑니, 턱관절 등
+									전반의 구강진료를 제공합니다.<br>충분히 설명하고 동의를 구한 뒤 단계별로 치료하며, 치료 후에도 정기검진으로 관리합니다.</p>
+							</div>
+							<div class="img-box" data-aos="fade-up"><img src="/img/sec01_02.jpg" alt=""></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="sec02">
+				<div class="contain">
+					<div class="wrap">
+						<div class="title-wrap">
+							<div class="sec-title type02">
+								<h3 data-aos="fade-up">샘플치과의 <br>특별함<span></span></h3>
+							</div>
+							<div class="more-btn">
+								<a href="introduce.html" data-aos="fade-up">자세히 <br><span>알아보기</span></a>
+							</div>
+						</div>
+						<div class="info-wrap">
+							<dl data-aos="fade-up">
+								<dt>정밀진단</dt>
+								<dd>디지털 진단 자료(파노라마·CBCT·구강스캔 등, 필요 시)를 바탕으로 치아·잇몸·턱관절 상태를 정확히 평가하고, 과잉진료 없이 필요한 치료만
+									안내합니다.</dd>
+							</dl>
+							<dl data-aos="fade-up">
+								<dt>투명한 <br>진료안내</dt>
+								<dd>치료 대안의 장단점·기간·예상 비용을 비교 설명하고, 충분한 상담과 동의 후 단계별로 진행합니다.</span></dd>
+							</dl>
+							<dl data-aos="fade-up">
+								<dt>안전·<br>감염관리</dt>
+								<dd>표준 멸균 프로토콜과 1인 1기구 원칙을 준수하며, 치료 단계별 체크리스트로 안전을 우선합니다.</dd>
+							</dl>
+							<dl data-aos="fade-up">
+								<dt>사후관리</dt>
+								<dd>치료 후 정기검진·스케일링 리콜과 구강위생 코칭으로 재발을 예방하고, 임플란트·보철 유지관리를 이어갑니다.</dd>
+							</dl>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="sec03">
+				<div class="contain">
+					<div class="sec-title">
+						<h3 data-aos="fade-up">샘플치과 진료과목<span></span></h3>
+					</div>
+					<ul>
+						<li data-aos="fade-up">
+							<a href="implant.html">
+								<div class="text-box">
+									<b>01</b>
+									<h4>디지털 <br>임플란트</h4>
+									<p>3D 정밀 계획으로,<br> 편안한 임플란트</p>
+								</div>
+								<div class="btn"><img src="/img/more-btn-wh.png" alt=""></div>
+							</a>
+						</li>
+						<li data-aos="fade-up" data-aos-delay="100">
+							<a href="orthodontic.html">
+								<div class="text-box">
+									<b>02</b>
+									<h4>치아 교정</h4>
+									<p>생활 맞춤 플랜으로,<br> 교정도 편안하게.</p>
+								</div>
+								<div class="btn"><img src="/img/more-btn-wh.png" alt=""></div>
+							</a>
+						</li>
+						<li data-aos="fade-up" data-aos-delay="200">
+							<a href="prosthodontics.html">
+								<div class="text-box">
+									<b>03</b>
+									<h4>보철치료</h4>
+									<p>과하지 않게,<br> 나다운 미소</p>
+								</div>
+								<div class="btn"><img src="/img/more-btn-wh.png" alt=""></div>
+							</a>
+						</li>
+						<li data-aos="fade-up" data-aos-delay="300">
+							<a href="naturaltooth.html">
+								<div class="text-box">
+									<b>04</b>
+									<h4>자연치아<br>살리기</h4>
+									<p>가능하면 살립니다,<br>내 치아 그대로.</p>
+								</div>
+								<div class="btn"><img src="/img/more-btn-wh.png" alt=""></div>
+							</a>
+						</li>
+						<li data-aos="fade-up" data-aos-delay="400">
+							<a href="introduce.html">
+								<div class="text-box">
+									<b>05</b>
+									<h4>특수치료</h4>
+									<p>어려울수록 더<br> 섬세하게, 안전하게</p>
+								</div>
+								<div class="btn"><img src="/img/more-btn-wh.png" alt=""></div>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="sec04">
+				<div class="contain">
+					<div class="sec-title">
+						<b data-aos="fade-up">오시는 길</b>
+						<h3 data-aos="fade-up">길은 단순하게, 진료는 정성스럽게</h3>
+					</div>
+					<div class="wrap">
+						<div class="text-box">
+							<ul>
+								<li data-aos="fade-up">
+									<div class="inner">
+										<div class="title">
+											<h4>진료시간</h4>
+										</div>
+										<p>월-금 9:00~18:00</p>
+									</div>
+								</li>
+								<!-- <li data-aos="fade-up">
+							<div class="inner">
+								<div class="title"><h4>점심시간</h4></div>
+								<p> 01:00 - 02:00</p>
+							</div>
+						</li> -->
+								<li class="tel" data-aos="fade-up">
+									<div class="inner">
+										<div class="title">
+											<h4>전화번호</h4>
+										</div>
+										<p><a href="tel:000-000-0000">000-000-0000</a></p>
+									</div>
+								</li>
+								<li data-aos="fade-up">
+									<div class="inner">
+										<div class="title">
+											<h4>찾아오는 길</h4>
+										</div>
+										<p>인천시청역(인천1호선) <br>3번출구에서 도보 3분거리</p>
+									</div>
+								</li>
+								<li data-aos="fade-up">
+									<div class="inner">
+										<div class="title">
+											<h4>주소</h4>
+										</div>
+										<p>인천광역시 남동구 <br>미래로 17</p>
+
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="img-box" data-aos="fade-up">
+
+							<style>
+								.root_daum_roughmap .wrap_controllers {
+									display: none;
+								}
+
+								.root_daum_roughmap .cont .section.lst {
+									display: none;
+								}
+
+								.root_daum_roughmap_landing {
+									width: 100%;
+								}
+							</style>
+							<!-- * 카카오맵 - 지도퍼가기 -->
+							<!-- 1. 지도 노드 -->
+							<div id="daumRoughmapContainer1756888366152"
+								class="root_daum_roughmap root_daum_roughmap_landing"></div>
+
+							<!-- 2. 설치 스크립트 * 지도 퍼가기 서비스를 2개 이상 넣을 경우, 설치 스크립트는 하나만 삽입합니다. -->
+							<script charset="UTF-8" class="daum_roughmap_loader_script" src="https://ssl.daumcdn.net/dmaps/map_js_init/roughmapLoader.js"></script>
+
+							<!-- 3. 실행 스크립트 -->
+							<script charset="UTF-8">
+								new daum.roughmap.Lander({
+									"timestamp": "1756888366152",
+									"key": "84to59wkv82",
+									"mapHeight": "400"
+								}).render();
+							</script>
+
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="sec06">
+				<div class="contain">
+					<div class="wrap">
+						<div class="title">
+							<div class="sec-title">
+								<h3 data-aos="fade-right">의료진 소개<span></span></h3>
+								<div class="img-box">
+									<img src="/img/sec06-img.png" alt="" class="pc-only">
+									<img src="/img/main_doctor_m.png" alt=""class="mob-only">
+									<a href="doctor.html"><img src="/img/sec06-more-btn.png" alt=""></a>
+								</div>
+							</div>
+						</div>
+						<div class="info-wrap">
+							<div class="info">
+								<h4 data-aos="fade-up" data-aos-delay="200">주요 약력</h4>
+								<div style="display: grid; grid-template-columns: 1fr 1fr; margin: 30px 0;"
+									data-aos="fade-up" data-aos-delay="300">
+									<ul style="display: block;">
+										<h4 style="padding: 10px; font-size: 30px; color: #00816c;">학력</h4>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+									</ul>
+									<ul style="display: block;">
+										<h4 style="padding: 10px; font-size: 30px; color: #00816c;">논문</h4>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+										<li>· 서울대학교 전문의</li>
+									</ul>
+								</div>
+								<ul>
+									<li data-aos="fade-up" data-aos-delay="100">
+										<div class="inner">
+											<div class="icon"></div>
+											<b>Evidence- <br>Based</b>
+											<p>최신 가이드라인과 검증된 자료에 근거해 과잉진료를 지양합니다.</p>
+										</div>
+									</li>
+									<li data-aos="fade-up" data-aos-delay="200">
+										<div class="inner">
+											<div class="icon"></div>
+											<b>Preserve <br>Natural Teeth</b>
+											<p>최소침습 원칙으로 장기적인 구강건강을 최우선으로 합니다.</p>
+										</div>
+									</li>
+									<li data-aos="fade-up" data-aos-delay="300">
+										<div class="inner">
+											<div class="icon"></div>
+											<b>Transparency <br>& Consent</b>
+											<p>진단·치료계획·예상비용을 명확히 설명드리고, 충분한 상담 후 진행합니다.</p>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="sec07">
+				<div class="contain">
+
+					<div class="wrap">
+						<div class="sec-title white">
+							<div class="title" data-aos="fade-up">
+								<h3>NEWS</h3>
+								<a href="notice.html"></a>
+							</div>
+							<p data-aos="fade-up">샘플치과의 <br>공지사항을 확인하실 수 있습니다.</p>
+						</div>
+						<div class="arrows"></div>
+					</div>
+					<div class="slide" data-aos="fade-up">
+						<div class="items">
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+
+
+		<script>
+			$(document).ready(function () {
+
+				// main-visual	
+				$('.main-visual .items').on('init', function (event, slick) {
+					$('.main-visual .items').find('.slick-current').removeClass('slick-active');
+					setTimeout(function () {
+						$('.main-visual .items').find('.slick-current').addClass('slick-active');
+					}, 1);
+				});
+				var main1Slider = jQuery('.main-visual .items').slick({
+					infinite: true,
+					loop: true,
+					autoplay: true,
+					autoplaySpeed: 5000,
+					speed: 1000,
+					pauseOnFocus: false,
+					pauseOnHover: false,
+					fade: true,
+					arrows: true,
+					draggable: false,
+					dots: false,
+					appendArrows: $('.main-visual .arrows'),
+				});
+
+				//section07
+				$('.sec07 .items').slick({
+					slidesToShow: 3,
+					slidesToScroll: 1,
+					infinite: true,
+					autoplay: true,
+					autoplaySpeed: 4000,
+					speed: 1000,
+					pauseOnHover: false,
+					pauseOnFocus: false,
+					fade: false,
+					dots: false,
+					arrows: true,
+					appendArrows: $('.sec07 .arrows'),
+					responsive: [
+						{
+							breakpoint: 768,
+							settings: {
+								slidesToShow: 2,
+								slidesToScroll: 1,
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								slidesToShow: 1,
+								slidesToScroll: 1,
+							}
+						},
+					]
+				});
+			});		
+		</script>
+
+		</script>
+
+
+
+
+		<!-- 푸터영역 -->
+	<div id="footer">
+			<div class="footer-top">
+				<div class="contain">
+					<div class="wrap">
+						<div class="terms">
+							<p>GUIDE</p>
+							<ul>
+								<li><a href="cost.html">비급여 진료비용 고지</a></li>
+								<li><a href="claim.html">환자의 권리</a></li>
+							</ul>
+						</div>
+						<ul class="privacy">
+							<li><a href="#" class="pop_privacy">개인정보처리방침</a></li>
+							<li><a href="#" class="pop_email">이메일무단수집거부</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				<div class="contain">
+					<div class="wrap">
+						<div class="info-wrap">
+							<div class="tel">상담문의 <a href="tel:000-000-0000">000-000-0000</a></div>
+							<div class="inquiry">
+								<a href="#">온라인 문의하기</a>
+							</div>
+							<div class="info">
+								<ul>
+									<li>샘플치과</li>
+									<li>인천 남동구 미래로 17</li>
+								</ul>
+								<p>COPYRIGHT© 샘플치과 ALL RIGHT RESERVED</p>
+							</div>
+						</div>
+						<div class="footer-logo">
+							<img src="/img/footer-logo.png" alt="샘플로고">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- 푸터영역 -->
+	<a href="#" class="scroll-top"></a>
+	<div class="quick-menu">
+		<div class="tel">
+			<dl>
+				<dt>상담문의</dt>
+				<dd><a href="tel:000-000-0000">000-000-0000</a></dd>
+			</dl>
+		</div>
+		<div class="inquiry">
+			<a href="#">온라인 문의하기</a>
+		</div>
+	</div>
+
+	</div> 
+	<!-- #wrapper -->
+
+
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>닥터윤 성형외과</title>
+
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<style>
+:root{
+  --pink:#ff4f93;
+  --black:#111;
+  --gray:#777;
+  --soft:#f6f6f8;
+  --line:#e9e9ee;
+  --white:#fff;
+  --maxw:1200px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", Roboto, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;color:#222}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.hide-md{display:block}
+.show-md{display:none}
+.pc-only{display:inline}
+/* Header */
+.header{position:sticky;top:0;left:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.header .inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700}
+.logo b{color:var(--pink)}
+/* GNB */
+.gnb{display:flex;gap:24px;align-items:center}
+.gnb>li{position:relative}
+.gnb>li>a{display:block;padding:22px 8px;font-weight:600}
+.gnb>li:hover>a{color:var(--pink)}
+.depth2{position:absolute;left:0;top:64px;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.06);opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s}
+.gnb>li:hover .depth2{opacity:1;visibility:visible;transform:translateY(0)}
+.depth2 a{display:block;padding:10px 14px;white-space:nowrap;color:#333;font-weight:500}
+.depth2 a:hover{background:var(--soft);color:var(--pink)}
+/* Mobile menu */
+.hamburger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:center;background:#fff}
+.hamburger span{width:20px;height:2px;background:#333;position:relative;display:block}
+.hamburger span:before,.hamburger span:after{content:"";position:absolute;left:0;width:100%;height:2px;background:#333}
+.hamburger span:before{top:-6px}
+.hamburger span:after{top:6px}
+.mnav-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:.2s;z-index:60}
+.mnav{position:fixed;top:0;right:-100%;width:84vw;max-width:420px;height:100vh;background:#fff;z-index:70;border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px;transition:.25s}
+.mnav.open{right:0}
+.mnav-backdrop.show{opacity:1;visibility:visible}
+.mnav h4{margin:8px 0 12px;font-size:18px}
+.mnav .mdepth1>li{border-bottom:1px solid var(--line)}
+.mnav .mdepth1>li>button{width:100%;text-align:left;padding:14px 6px;font-size:16px;font-weight:700;background:none;border:none;display:flex;justify-content:space-between;align-items:center}
+.mnav .mdepth2{max-height:0;overflow:hidden;transition:max-height .25s}
+.mnav .mdepth2 a{display:block;padding:10px 8px;color:#444}
+/* Hero (Main Banner) */
+.hero{position:relative}
+.hero .swiper{width:100%;height:min(72vh,760px)}
+.hero .swiper-slide{position:relative}
+.hero .caption{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero h2{font-size:48px;line-height:1.1;margin:0 0 10px}
+.hero p{font-size:18px;margin:0}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+/* Sticky consult form (will fix to top after scroll) */
+.consult-wrap{position:relative;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.consult{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:center;padding:14px 0}
+.consult select,.consult input{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff}
+.consult button{height:46px;border-radius:10px;border:none;background:var(--pink);color:#fff;font-weight:700}
+.consult-fixed{position:fixed;top:0;left:0;right:0;z-index:55;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+/* Section common */
+.section{padding:70px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sec-head h3{font-size:28px;margin:0}
+.sec-head p{color:var(--gray);margin:0}
+/* Popular surgeries (cards slider) */
+.cards .swiper-slide{width:320px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .thumb{aspect-ratio:4/3;object-fit:cover}
+.card .body{padding:16px}
+.card .title{font-weight:800;margin:0 0 6px}
+.card .desc{color:#666;margin:0}
+/* Equipment slider */
+.devices .item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.devices .item img{width:100%;height:200px;object-fit:contain}
+.devices .item h5{margin:12px 0 6px}
+.devices .item p{color:#666;margin:0}
+/* Differentiated service (3 points) */
+.features{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.feature .pic{height:220px}
+.feature .pic img{width:100%;height:100%;object-fit:cover}
+.feature .txt{padding:18px}
+.feature .badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:#ffe0ec;color:#c31259;font-weight:800;margin-bottom:10px}
+.feature h4{margin:0 0 8px}
+.feature p{margin:0;color:#666}
+/* Visit us (map + info) */
+.visit{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.mapbox{background:#ddd;border-radius:16px;overflow:hidden;min-height:320px}
+.contact{background:#111;color:#fff;border-radius:16px;padding:20px}
+.contact h4{margin:0 0 14px}
+.contact .big{font-size:28px;font-weight:900;color:#ffe0ec}
+.contact .btns{display:flex;gap:10px;margin:12px 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 14px;border-radius:10px;border:1px solid #333;background:#fff;color:#111;font-weight:700}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+/* Footer */
+.footer{padding:32px 0;background:#0f0f11;color:#bbb}
+.footer .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.footer small{color:#888}
+/* Responsive */
+@media (max-width:1200px){
+  .consult{grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+}
+@media (max-width:960px){
+  .hide-md{display:none}
+  .show-md{display:flex}
+  .pc-only{display:none}
+  .gnb{display:none}
+  .hero .swiper{height:62vh}
+  .consult{grid-template-columns:1fr 1fr;gap:8px}
+  .features{grid-template-columns:1fr}
+  .feature{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .hero h2{font-size:34px}
+  .sec-head h3{font-size:22px}
+  .cards .swiper-slide{width:260px}
+  .devices .item img{height:160px}
+}
+
+/* === 지금 닥터윤에서 가장 인기있는 성형 (그림과 동일) === */
+.popular {padding:70px 0}
+.popular .row{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:18px}
+.popular .titleblock small{display:block;color:#ff4f93;font-weight:800;margin-bottom:6px}
+.popular .titleblock h3{margin:0;font-size:32px;line-height:1.2;font-weight:900}
+.popular .swiper{overflow:visible}
+.popular .swiper-slide{width:360px} /* 데스크톱 카드 폭 */
+.popular .cardX{position:relative;border-radius:16px;overflow:hidden}
+.popular .cardX .ph{width:100%;aspect-ratio:4/5;object-fit:cover}
+.popular .cardX .cap{
+  position:absolute;left:0;right:0;bottom:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%, rgba(0,0,0,.6) 60%, rgba(0,0,0,.85) 100%);
+  color:#fff;padding:14px 16px;font-weight:700
+}
+.popular .swiper-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.popular .navbtn{width:36px;height:36px;border:1px solid #e9e9ee;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* === 장비소개 (동그란 화이트 카드 슬라이드) === */
+.equip {padding:70px 0;background:#f6f6f8}
+.equip .sec-head h3{margin:0}
+.equip .swiper{padding:10px 2px}
+.equip .swiper-slide{width:260px}
+.equip .ekit{
+  background:#fff;border:1px solid #e9e9ee;border-radius:22px;
+  padding:20px;text-align:center;display:flex;flex-direction:column;gap:10px
+}
+.equip .picwrap{width:150px;height:150px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06);margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
+.equip .picwrap img{max-width:90%;max-height:90%;object-fit:contain}
+.equip h5{margin:6px 0 2px;font-size:16px}
+.equip p{margin:0;color:#666;font-size:14px}
+.equip .swiper-pagination{margin-top:14px}
+
+/* 반응형 */
+@media (max-width:1200px){
+  .popular .swiper-slide{width:320px}
+  .equip .swiper-slide{width:240px}
+}
+@media (max-width:960px){
+  .popular .titleblock h3{font-size:26px}
+}
+@media (max-width:560px){
+  .popular .swiper-slide{width:82vw}
+}
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="inner container">
+    <a href="#" class="logo" aria-label="홈으로">
+      <img src="https://picsum.photos/seed/logo/40/40" alt="" style="border-radius:8px;">
+      <span>Dr.<b>yun</b> 성형외과</span>
+    </a>
+
+    <ul class="gnb hide-md">
+      <!-- 1deps & 2deps -->
+      <li>
+        <a href="#">병원소개</a>
+        <div class="depth2">
+          <a href="#">의료진 소개</a>
+          <a href="#">진료철학</a>
+          <a href="#">진료안내</a>
+          <a href="#">시설/장비</a>
+          <a href="#">오시는 길</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">눈성형</a>
+        <div class="depth2">
+          <a href="#">쌍꺼풀</a>
+          <a href="#">트임</a>
+          <a href="#">눈매교정</a>
+          <a href="#">재수술</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">코성형</a>
+        <div class="depth2">
+          <a href="#">콧대/코끝</a>
+          <a href="#">매부리/휜코</a>
+          <a href="#">비중격/기능코</a>
+          <a href="#">재수술</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">안면거상</a>
+        <div class="depth2">
+          <a href="#">미니거상</a>
+          <a href="#">안면거상</a>
+          <a href="#">목거상</a>
+          <a href="#">지방이식</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">가슴성형</a>
+        <div class="depth2">
+          <a href="#">가슴확대</a>
+          <a href="#">가슴거상</a>
+          <a href="#">가슴축소</a>
+          <a href="#">보형물 교체</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">체형성형</a>
+        <div class="depth2">
+          <a href="#">지방흡입</a>
+          <a href="#">복부성형</a>
+          <a href="#">팔/허벅지</a>
+          <a href="#">남성체형</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">피부/안티에이징</a>
+        <div class="depth2">
+          <a href="#">리프팅</a>
+          <a href="#">레이저/토닝</a>
+          <a href="#">흉터/모공</a>
+          <a href="#">필러/보톡스</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">커뮤니티</a>
+        <div class="depth2">
+          <a href="#">전후사진</a>
+          <a href="#">리뷰</a>
+          <a href="#">공지사항</a>
+          <a href="#">상담문의</a>
+        </div>
+      </li>
+    </ul>
+
+    <button class="hamburger show-md" id="openMnav" aria-label="메뉴 열기"><span></span></button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mnav-backdrop" id="mBackdrop"></div>
+<nav class="mnav" id="mnav" aria-label="모바일 내비게이션">
+  <h4>메뉴</h4>
+  <ul class="mdepth1">
+    <li>
+      <button type="button">병원소개</button>
+      <div class="mdepth2">
+        <a href="#">의료진 소개</a>
+        <a href="#">진료철학</a>
+        <a href="#">진료안내</a>
+        <a href="#">시설/장비</a>
+        <a href="#">오시는 길</a>
+      </div>
+    </li>
+    <li>
+      <button type="button">눈성형</button>
+      <div class="mdepth2">
+        <a href="#">쌍꺼풀</a><a href="#">트임</a><a href="#">눈매교정</a><a href="#">재수술</a>
+      </div>
+    </li>
+    <li>
+      <button type="button">코성형</button>
+      <div class="mdepth2">
+        <a href="#">콧대/코끝</a><a href="#">매부리/휜코</a><a href="#">기능코</a><a href="#">재수술</a>
+      </div>
+    </li>
+    <li>
+      <button type="button">안면거상</button>
+      <div class="mdepth2">
+        <a href="#">미니거상</a><a href="#">안면거상</a><a href="#">목거상</a><a href="#">지방이식</a>
+      </div>
+    </li>
+    <li>
+      <button type="button">가슴성형</button>
+      <div class="mdepth2">
+        <a href="#">가슴확대</a><a href="#">거상</a><a href="#">축소</a><a href="#">보형물 교체</a>
+      </div>
+    </li>
+    <li>
+      <button type="button">체형성형</button>
+      <div class="mdepth2">
+        <a href="#">지방흡입</a><a href="#">복부성형</a><a href="#">팔/허벅지</a><a href="#">남성체형</a>
+      </div>
+    </li>
+    <li>
+      <button type="button">피부/안티에이징</button>
+      <div class="mdepth2">
+        <a href="#">리프팅</a><a href="#">레이저/토닝</a><a href="#">흉터/모공</a><a href="#">필러/보톡스</a>
+      </div>
+    </li>
+    <li>
+      <button type="button">커뮤니티</button>
+      <div class="mdepth2">
+        <a href="#">전후사진</a><a href="#">리뷰</a><a href="#">공지</a><a href="#">상담문의</a>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<!-- Hero Slider -->
+<section class="hero">
+  <div class="swiper hero-swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="https://picsum.photos/seed/hero1/1600/900" alt="">
+        <div class="overlay"></div>
+        <div class="caption">
+          <h2>당신만을 위한 디자인</h2>
+          <p>개별 상태를 반영한 맞춤 성형 솔루션</p>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://picsum.photos/seed/hero2/1600/900" alt="">
+        <div class="overlay"></div>
+        <div class="caption">
+          <h2>안전 우선의 원칙</h2>
+          <p>근거중심, 표준화된 진료 프로토콜</p>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://picsum.photos/seed/hero3/1600/900" alt="">
+        <div class="overlay"></div>
+        <div class="caption">
+          <h2>자연스러운 변화</h2>
+          <p>일상 속에서 빛나는 결과를 추구합니다</p>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<!-- Consult (sticky after scroll) -->
+<div class="consult-wrap" id="consultWrap">
+  <div class="container consult">
+    <select>
+      <option>진료과목 선택</option>
+      <option>눈성형</option><option>코성형</option><option>안면거상</option>
+      <option>가슴성형</option><option>체형성형</option><option>피부/안티에이징</option>
+    </select>
+    <select>
+      <option>희망 일정</option><option>평일 오전</option><option>평일 오후</option><option>주말</option>
+    </select>
+    <input type="text" placeholder="성함" />
+    <input type="tel" placeholder="연락처" />
+    <button type="button">빠른 상담 신청</button>
+  </div>
+</div>
+
+<!-- Popular surgeries -->
+<section class="popular">
+  <div class="container">
+    <div class="row">
+      <div class="titleblock">
+        <small>Dr.yun Best</small>
+        <h3>지금 닥터윤에서 가장 인기있는 성형</h3>
+      </div>
+    </div>
+
+    <!-- 3장 카드처럼 보이되 슬라이드 -->
+    <div class="swiper pop-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <article class="cardX">
+            <img class="ph" src="https://picsum.photos/seed/pop1/1200/1500" alt="">
+            <div class="cap">자연스러운 눈매 교정</div>
+          </article>
+        </div>
+        <div class="swiper-slide">
+          <article class="cardX">
+            <img class="ph" src="https://picsum.photos/seed/pop2/1200/1500" alt="">
+            <div class="cap">입체감을 살린 코성형</div>
+          </article>
+        </div>
+        <div class="swiper-slide">
+          <article class="cardX">
+            <img class="ph" src="https://picsum.photos/seed/pop3/1200/1500" alt="">
+            <div class="cap">라인을 잡는 안면거상</div>
+          </article>
+        </div>
+        <!-- 필요 시 더 추가 -->
+      </div>
+    </div>
+
+    <div class="swiper-nav">
+      <button class="navbtn" id="popPrev" aria-label="이전">‹</button>
+      <button class="navbtn" id="popNext" aria-label="다음">›</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- Equipment -->
+<section class="equip">
+  <div class="container">
+    <div class="sec-head">
+      <h3>당신만을 위한 맞춤 시술 · 장비소개</h3>
+      <p>리프팅/레이저 등 주요 장비</p>
+    </div>
+
+    <div class="swiper equip-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="ekit">
+            <div class="picwrap">
+              <img src="https://picsum.photos/seed/eq1/300/300" alt="">
+            </div>
+            <h5>더블로 리프팅</h5>
+            <p>진피층 타깃 에너지 전달</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="ekit">
+            <div class="picwrap">
+              <img src="https://picsum.photos/seed/eq2/300/300" alt="">
+            </div>
+            <h5>프락셀</h5>
+            <p>모공·흉터 개선</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="ekit">
+            <div class="picwrap">
+              <img src="https://picsum.photos/seed/eq3/300/300" alt="">
+            </div>
+            <h5>레이저 토닝</h5>
+            <p>색소·톤업 케어</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="ekit">
+            <div class="picwrap">
+              <img src="https://picsum.photos/seed/eq4/300/300" alt="">
+            </div>
+            <h5>IPL</h5>
+            <p>홍조·잡티 관리</p>
+          </div>
+        </div>
+
+        <!-- 필요 시 더 추가 -->
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// 인기 성형 - 3장 카드 레이아웃 슬라이드
+const pop = new Swiper('.pop-swiper', {
+  slidesPerView: 3,
+  spaceBetween: 16,
+  loop: true,
+  navigation: { // 커스텀 버튼과 연동
+    prevEl: '#popPrev',
+    nextEl: '#popNext'
+  },
+  breakpoints:{
+    0:{slidesPerView: 1.1, spaceBetween: 12},
+    560:{slidesPerView: 1.4},
+    768:{slidesPerView: 2},
+    1200:{slidesPerView: 3}
+  }
+});
+
+// 장비소개 - 동그란 카드 슬라이드
+const eq = new Swiper('.equip-swiper', {
+  slidesPerView: 4,
+  spaceBetween: 18,
+  loop: true,
+  pagination:{ el: '.equip .swiper-pagination', clickable:true },
+  breakpoints:{
+    0:{slidesPerView: 1.3, spaceBetween: 12},
+    560:{slidesPerView: 2},
+    960:{slidesPerView: 3},
+    1200:{slidesPerView: 4}
+  }
+});
+</script>
+
+<!-- Differentiated service -->
+<section class="section">
+  <div class="container">
+    <h3 class="sec-head" style="margin-bottom:26px"><span>닥터윤 성형외과의 <b style="color:var(--pink)">차별화된 서비스</b></span></h3>
+    <div class="features">
+      <div class="feature">
+        <div class="pic"><img src="https://picsum.photos/seed/feat1/800/600" alt=""></div>
+        <div class="txt">
+          <div class="badge">01</div>
+          <h4>경험 기반의 전문 의료진</h4>
+          <p>충분한 상담과 표준화된 수술 프로토콜로 안전을 최우선합니다.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="pic"><img src="https://picsum.photos/seed/feat2/800/600" alt=""></div>
+        <div class="txt">
+          <div class="badge">02</div>
+          <h4>당신만을 위한 맞춤 계획</h4>
+          <p>개인 상태·생활 패턴을 반영한 수술/시술 플랜을 제안합니다.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="pic"><img src="https://picsum.photos/seed/feat3/800/600" alt=""></div>
+        <div class="txt">
+          <div class="badge">03</div>
+          <h4>결과에 대한 책임감</h4>
+          <p>사후관리 리콜 시스템으로 회복 과정까지 함께합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Visit us -->
+<section class="section" style="padding-bottom:90px">
+  <div class="container visit">
+    <div class="mapbox">
+      <!-- 실제 지도 삽입 영역: 카카오/네이버 지도 스크립트 교체 -->
+      <img src="https://picsum.photos/seed/map/1200/700" alt="지도" style="width:100%;height:100%;object-fit:cover">
+    </div>
+    <div class="contact">
+      <h4>오시는 길</h4>
+      <div class="btns">
+        <a class="btn" href="#" role="button">카카오 지도</a>
+        <a class="btn" href="#" role="button">네이버 지도</a>
+      </div>
+      <div>대표번호</div>
+      <div class="big">032-321-9022</div>
+      <hr style="border:none;border-top:1px solid #333;margin:14px 0">
+      <div>
+        <b>진료시간</b><br/>
+        월–목 10:30–19:00 · 금(연장) 10:30–20:30 · 토 10:30–15:00
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container grid">
+    <div>
+      <b>닥터윤 성형외과</b><br/>
+      인천광역시 모처 123 (가상주소) | 사업자등록 000-00-00000<br/>
+      대표 000 | TEL 032-321-9022
+    </div>
+    <div>
+      <small>Copyright © Dr.yun Plastic Surgery. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<!-- Swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+// Hero slider
+const heroSwiper = new Swiper('.hero-swiper', {
+  loop:true,
+  autoplay:{delay:4000, disableOnInteraction:false},
+  pagination:{el:'.hero .swiper-pagination', clickable:true},
+  effect:'fade',
+  fadeEffect:{crossFade:true},
+});
+
+// Cards slider
+const cardSwiper = new Swiper('.cards', {
+  slidesPerView:'auto',
+  spaceBetween:16,
+  freeMode:true,
+  scrollbar:{el:'.cards .swiper-scrollbar', draggable:true},
+});
+
+// Devices slider
+const deviceSwiper = new Swiper('.devices', {
+  slidesPerView:1.2,
+  spaceBetween:14,
+  pagination:{el:'.devices .swiper-pagination', clickable:true},
+  breakpoints:{
+    560:{slidesPerView:2},
+    960:{slidesPerView:3},
+    1200:{slidesPerView:4}
+  }
+});
+
+// Sticky consult on scroll
+const consultWrap = document.getElementById('consultWrap');
+const heroEl = document.querySelector('.hero');
+function onScroll(){
+  const threshold = (heroEl?.offsetHeight || 200) - 64;
+  if (window.scrollY > threshold){
+    consultWrap.classList.add('consult-fixed');
+  } else {
+    consultWrap.classList.remove('consult-fixed');
+  }
+}
+window.addEventListener('scroll', onScroll);
+
+// Mobile nav
+const mnav = document.getElementById('mnav');
+const openBtn = document.getElementById('openMnav');
+const backdrop = document.getElementById('mBackdrop');
+function openM(){ mnav.classList.add('open'); backdrop.classList.add('show'); }
+function closeM(){ mnav.classList.remove('open'); backdrop.classList.remove('show'); }
+openBtn.addEventListener('click', openM);
+backdrop.addEventListener('click', closeM);
+
+// Mobile depth toggle
+document.querySelectorAll('.mnav .mdepth1>li>button').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const box = btn.nextElementSibling;
+    const opened = box.style.maxHeight && box.style.maxHeight !== '0px';
+    document.querySelectorAll('.mnav .mdepth2').forEach(el=>el.style.maxHeight='0px');
+    if(!opened){
+      box.style.maxHeight = box.scrollHeight + 'px';
+    }
+  });
+});
+</script>
+</body>
+</html>
